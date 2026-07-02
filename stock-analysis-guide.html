@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股票买入/卖出分析指南 | 6维度决策框架 · v2.3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-muted: #64748b;
+      --primary: #2563eb; --primary-light: #dbeafe;
+      --buy: #dc2626; --buy-bg: #fef2f2;
+      --sell: #16a34a; --sell-bg: #f0fdf4;
+      --hold: #f59e0b; --hold-bg: #fffbeb;
+      --tech: #f59e0b; --tech-bg: #fffbeb; --tech-border: #fde68a;
+      --border: #e2e8f0; --shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+    header p { color: var(--text-muted); font-size: 1.05rem; }
+    .tag { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 500; background: var(--primary-light); color: var(--primary); margin: 6px 4px; }
+    .tag-tech { background: var(--tech-bg); color: #92400e; border: 1px solid var(--tech-border); }
+    .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .card h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .card p { margin-bottom: 12px; color: #475569; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    a.dimension-card { text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    a.dimension-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--primary); }
+    a.dimension-card.tech { border-color: var(--tech-border); background: linear-gradient(135deg, #fffbeb 0%, #fff 60%); }
+    a.dimension-card.tech:hover { border-color: #f59e0b; }
+    a.dimension-card .score { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+    a.dimension-card.tech .score { color: #b45309; }
+    a.dimension-card .label { font-size: 1.15rem; font-weight: 600; color: #334155; }
+    a.dimension-card .desc { color: var(--text-muted); font-size: .95rem; line-height: 1.6; }
+    a.dimension-card .arrow { align-self: flex-end; color: var(--primary); font-size: 1.3rem; margin-top: 8px; }
+    a.dimension-card.tech .arrow { color: #b45309; }
+    .rule-box { padding: 16px 18px; border-radius: 12px; margin: 14px 0; }
+    .rule-buy { background: var(--buy-bg); border: 1px solid #fecaca; color: #7f1d1d; }
+    .rule-hold { background: var(--hold-bg); border: 1px solid #fde68a; color: #78350f; }
+    .rule-sell { background: var(--sell-bg); border: 1px solid #bbf7d0; color: #14532d; }
+    .rule-tech { background: var(--tech-bg); border: 1px solid var(--tech-border); color: #78350f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    tr.tech-row { background: #fffbeb; }
+    tr.tech-row td { color: #78350f; }
+    .footer { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 40px; padding: 20px; }
+    .footer a { color: var(--primary); text-decoration: none; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; margin-left: 6px; }
+    .badge-new { background: #dcfce7; color: #166534; }
+    .badge-tech { background: #fef3c7; color: #92400e; }
+    @media (max-width: 640px) { header h1 { font-size: 1.7rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📈 股票买入 / 卖出分析指南</h1>
+      <p>6 维度评分体系 · 分析驱动交易 · v2.3</p>
+      <div>
+        <span class="tag">A股</span>
+        <span class="tag">多维度评分</span>
+        <span class="tag">分析驱动</span>
+        <span class="tag tag-tech">🔋 科技股专区</span>
+        <span class="tag">数据：westock-data</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🎯 核心决策逻辑</h2>
+      <p>把"要不要买/卖"拆成可量化、可复现的评分体系。每只股票从 6 个维度打分，满分 100 分。科技股（watchlist 中 hot_tech=true）使用独立规则。</p>
+      <div class="rule-box rule-buy"><strong>普通股买入线：</strong>综合评分 ≥ 65（动态：大盘强势时 60，大盘弱势时 70）</div>
+      <div class="rule-box rule-hold"><strong>普通股观望区：</strong>40 ≤ 评分 &lt; 65</div>
+      <div class="rule-box rule-sell"><strong>普通股卖出线：</strong>评分 &lt; 40（趋势走坏时 50）</div>
+      <div class="rule-box rule-tech"><strong>🔋 科技股买入线：</strong>综合评分 ≥ 45（政策强利好 40） · 独立 10%-20% 仓位池 · 最多持仓 3 只</div>
+    </section>
+
+    <section class="card">
+      <h2>📊 点击维度查看标准</h2>
+      <div class="grid">
+        <a class="dimension-card" href="guide-detail-valuation.html">
+          <div class="score">25</div>
+          <div class="label">估值水位</div>
+          <div class="desc">PE/PB/PEG 历史分位、行业横向比较、股息率</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="dimension-card" href="guide-detail-sector.html">
+          <div class="score">20</div>
+          <div class="label">产业趋势</div>
+          <div class="desc">行业景气度、政策催化、供需格局、竞争壁垒</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="dimension-card" href="guide-detail-capital.html">
+          <div class="score">20</div>
+          <div class="label">资金面</div>
+          <div class="desc">涨跌幅、量能、北向/主力流向、追高风险</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="dimension-card" href="guide-detail-fundamental.html">
+          <div class="score">20</div>
+          <div class="label">基本面</div>
+          <div class="desc">净利率、营收增速、利润增速、护城河</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="dimension-card" href="guide-detail-technical.html">
+          <div class="score">15</div>
+          <div class="label">技术面</div>
+          <div class="desc">K线形态、收盘强度、短期趋势、支撑压力</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="dimension-card tech" href="guide-detail-policy.html">
+          <div class="score">20 <span class="badge badge-new">NEW</span></div>
+          <div class="label">时政分析 🔋</div>
+          <div class="desc">政策/产业新闻关键词命中，仅对热门科技股有效</div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔋 科技股专区规则（v2.3 新增）</h2>
+      <p>watchlist 中标记 <code>hot_tech: true</code> 的股票（如寒武纪、海光信息、北方华创、科大讯飞、中科曙光、紫光国微、机器人）享受独立评分与资金池规则：</p>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="rule-box rule-tech" style="margin:0"><strong>估值维度</strong><br>不看 PE/PB 绝对值，改看<strong>营收增速</strong>（增速 30% 以上额外加分），并给予 8 分估值底</div>
+        <div class="rule-box rule-tech" style="margin:0"><strong>行业预设</strong><br>7 只科技股已填入 SECTOR_SCORES（产业 14-18）和 FUNDAMENTAL_SCORES（基本面 10-15）</div>
+        <div class="rule-box rule-tech" style="margin:0"><strong>时政纳入</strong><br>政策分（20分）<strong>计入科技股总分</strong>，是政策利好真起作用的关键</div>
+        <div class="rule-box rule-tech" style="margin:0"><strong>买入门槛</strong><br>综合分 ≥ 45 即可买入；政策强利好（≥18）可降至 40</div>
+        <div class="rule-box rule-tech" style="margin:0"><strong>资金池</strong><br>独立预算 20% 总资产，单只预算 = 剩余池/未持只数</div>
+        <div class="rule-box rule-tech" style="margin:0"><strong>可买性优先</strong><br>候选先按"100 股是否买得起"排序，再按分数，避免寒武纪 PE 高买不起</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🛒 买入 / 卖出总规则</h2>
+      <table>
+        <tr><th>操作</th><th>触发条件</th><th>附加约束</th></tr>
+        <tr><td><strong>普通股买入</strong></td><td>评分 ≥ 65（动态可调）</td><td>单标仓位 ≤ 20%，最多持仓 5 只</td></tr>
+        <tr class="tech-row"><td><strong>🔋 科技股买入</strong></td><td>评分 ≥ 45（政策利好 40）</td><td>独立 20% 仓位池，最多持仓 3 只</td></tr>
+        <tr><td><strong>持有</strong></td><td>40 ≤ 评分 &lt; 65</td><td>继续观察</td></tr>
+        <tr><td><strong>卖出</strong></td><td>评分 &lt; 40（趋势走坏 50）</td><td>任一触发即卖出</td></tr>
+        <tr><td><strong>止损</strong></td><td>浮动亏损 &gt; 7%</td><td>纪律性离场</td></tr>
+        <tr><td><strong>止盈</strong></td><td>浮动盈利 &gt; 15%</td><td>锁定利润</td></tr>
+        <tr><td><strong>超时清仓</strong></td><td>持有 &gt; 20 天 且 评分 &lt; 50</td><td>避免长期套牢</td></tr>
+        <tr class="tech-row"><td><strong>🔋 政策利空降级</strong></td><td>科技股时政分 ≤ 5</td><td>"买入" → "政策风险·谨慎"</td></tr>
+      </table>
+    </section>
+
+    <div class="footer">
+      <p>本指南与本项目模拟炒股系统配套使用，不构成任何投资建议。</p>
+      <p><a href="reports/2026-06-25.html" style="display:inline-block;padding:10px 20px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">查看 2026-06-25 交易仪表盘 →</a></p>
+      <p style="margin-top:12px;font-size:12px;color:#94a3b8">2026-06-25 · 模拟炒股日报 · v2.3 · 分析驱动 + 科技股专区</p>
+    </div>
+  </div>
+</body>
+</html>

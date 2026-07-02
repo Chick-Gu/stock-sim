@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产业趋势 | 股票分析指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-muted: #64748b;
+      --primary: #2563eb; --primary-light: #dbeafe; --border: #e2e8f0;
+      --shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.8rem; font-weight: 700; }
+    header p { color: var(--text-muted); margin-top: 6px; }
+    .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .card h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.1rem; margin: 20px 0 10px; color: #334155; }
+    .card p { margin-bottom: 12px; color: #475569; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .nav-bar a { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--primary); font-weight: 600; text-decoration: none; transition: background .2s; }
+    .nav-bar a:hover { background: var(--primary-light); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    .score-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-mid { background: #fef9c3; color: #854d0e; }
+    .badge-low { background: #fee2e2; color: #991b1b; }
+    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; width: 20%; }
+    .footer { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 40px; padding: 20px; }
+    .footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏭 产业趋势</h1>
+      <p>满分 20 分 | 查看完整评分标准</p>
+    </header>
+
+    <div class="nav-bar">
+      <a href="stock-analysis-guide.html">← 返回首页</a>
+      <div>
+        <a href="guide-detail-valuation.html">← 上一项</a>
+        <a href="guide-detail-capital.html">下一项 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏭 产业趋势（20 分）</h2>
+      <p>产业趋势维度回答：这家公司所在的行业，未来 1-2 年是向上还是向下？有没有政策或事件催化？</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+
+      <h3>评分标准</h3>
+      <table>
+        <tr><th>分项</th><th>加分条件</th><th>扣分条件</th><th>参考得分</th></tr>
+        <tr><td>行业景气度</td><td>行业处于上行周期，需求扩张</td><td>行业下行、产能过剩</td><td><span class="score-badge badge-high">14-18</span></td></tr>
+        <tr><td>政策催化</td><td>有明确利好政策（补贴、国产替代、出海支持）</td><td>政策监管收紧、贸易摩擦</td><td><span class="score-badge badge-high">+2-4</span></td></tr>
+        <tr><td>竞争格局</td><td>龙头集中，壁垒高</td><td>价格战、 entrants 涌入</td><td><span class="score-badge badge-mid">±3-5</span></td></tr>
+        <tr><td>事件风险</td><td>重大利空已落地或出现转机</td><td>重大利空尚未出清</td><td><span class="score-badge badge-mid">±2-4</span></td></tr>
+      </table>
+
+      <h3>实战示例</h3>
+      <p><strong>药明康德产业得分：16/20</strong></p>
+      <p>行业 CXO 处于政策出清 + 出海加速阶段；生物安全法案搁浅、起诉国防部构成事件转机，给 16 分。</p>
+
+      <h3>常见陷阱</h3>
+      <p>政策利好不等于股价立刻涨。若资金面和基本面不配合，可能持续横盘。产业趋势只是必要条件之一。</p>
+    </div>
+
+    <div class="footer">
+      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
+    </div>
+  </div>
+</body>
+</html>

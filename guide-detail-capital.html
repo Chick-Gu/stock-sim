@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资金面 | 股票分析指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-muted: #64748b;
+      --primary: #2563eb; --primary-light: #dbeafe; --border: #e2e8f0;
+      --shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.8rem; font-weight: 700; }
+    header p { color: var(--text-muted); margin-top: 6px; }
+    .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .card h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.1rem; margin: 20px 0 10px; color: #334155; }
+    .card p { margin-bottom: 12px; color: #475569; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .nav-bar a { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--primary); font-weight: 600; text-decoration: none; transition: background .2s; }
+    .nav-bar a:hover { background: var(--primary-light); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    .score-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-mid { background: #fef9c3; color: #854d0e; }
+    .badge-low { background: #fee2e2; color: #991b1b; }
+    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; width: 20%; }
+    .footer { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 40px; padding: 20px; }
+    .footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💰 资金面</h1>
+      <p>满分 20 分 | 查看完整评分标准</p>
+    </header>
+
+    <div class="nav-bar">
+      <a href="stock-analysis-guide.html">← 返回首页</a>
+      <div>
+        <a href="guide-detail-sector.html">← 上一项</a>
+        <a href="guide-detail-fundamental.html">下一项 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💰 资金面（20 分）</h2>
+      <p>资金维度回答：市场资金正在流入还是流出？短期是不是过度追涨？</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+
+      <h3>评分标准</h3>
+      <table>
+        <tr><th>分项</th><th>加分条件</th><th>扣分条件</th><th>参考得分</th></tr>
+        <tr><td>当日涨跌幅</td><td>涨幅 3%-7%，温和放量</td><td>涨幅 > 9% 或 跌幅 > 5%</td><td><span class="score-badge badge-high">12-16</span></td></tr>
+        <tr><td>成交量</td><td>放量上涨，量价配合</td><td>放量滞涨或缩量阴跌</td><td><span class="score-badge badge-mid">±3-5</span></td></tr>
+        <tr><td>资金流向</td><td>北向/主力净流入</td><td>北向/主力大幅流出</td><td><span class="score-badge badge-high">+3-5</span></td></tr>
+        <tr><td>追高风险</td><td>突破前震荡整理充分</td><td>短期连续大涨，情绪过热</td><td><span class="score-badge badge-low">-3-6</span></td></tr>
+      </table>
+
+      <h3>实战示例</h3>
+      <p><strong>药明康德资金得分：14/20</strong></p>
+      <p>涨幅 +8.6%，显示强势资金流入，但涨幅已接近过热，追高风险扣 4 分，最终 14 分。</p>
+
+      <h3>常见陷阱</h3>
+      <p>涨幅大不代表资金维度得分高。如果涨幅 > 9% 且情绪过热，反而会被扣分。避免“涨停板买入”的冲动。</p>
+    </div>
+
+    <div class="footer">
+      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
+    </div>
+  </div>
+</body>
+</html>

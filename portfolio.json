@@ -1,0 +1,1540 @@
+{
+  "initialized": true,
+  "start_date": "2026-06-24",
+  "initial_capital": 100000,
+  "cash": 25686.48,
+  "holdings": {
+    "603259": {
+      "name": "药明康德",
+      "shares": 100,
+      "avg_cost": 115.4,
+      "buy_date": "2026-06-24"
+    },
+    "000651": {
+      "name": "格力电器",
+      "shares": 500,
+      "avg_cost": 37.11,
+      "buy_date": "2026-06-24"
+    },
+    "002049": {
+      "name": "紫光国微",
+      "shares": 100,
+      "avg_cost": 84.65,
+      "buy_date": "2026-06-26",
+      "is_hot_tech": true
+    },
+    "600030": {
+      "name": "中信证券",
+      "shares": 700,
+      "avg_cost": 28.73,
+      "buy_date": "2026-07-01",
+      "is_hot_tech": false
+    },
+    "002230": {
+      "name": "科大讯飞",
+      "shares": 200,
+      "avg_cost": 40.84,
+      "buy_date": "2026-07-01",
+      "is_hot_tech": true
+    },
+    "603019": {
+      "name": "中科曙光",
+      "shares": 100,
+      "avg_cost": 94.6,
+      "buy_date": "2026-07-02",
+      "is_hot_tech": true
+    }
+  },
+  "transactions": [
+    {
+      "date": "2026-06-24",
+      "type": "买入",
+      "code": "000651",
+      "name": "格力电器",
+      "shares": 500,
+      "price": 37.11,
+      "amount": 18555.0,
+      "pnl": 0,
+      "reason": "综合评分65/100（买入）。估值25/25：PE=7.1 深度低估，满格25分; PB=1.37 偏低，+1分修正。产业12/20：行业:家电，趋势:温和复苏，催化:以旧换新政策+海外增长，12分。资金7/20：跌幅-0.5%，资金小幅流出，7分。基本面13/20：净利率13.0%，营收增速8.0%，空调龙头，高分红但增长慢，13分。技术8/15：小阳线收盘，涨幅+-0.5%，8分。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 25,
+          "max": 25,
+          "detail": "PE=7.1 深度低估，满格25分; PB=1.37 偏低，+1分修正"
+        },
+        "sector": {
+          "score": 12,
+          "max": 20,
+          "detail": "行业:家电，趋势:温和复苏，催化:以旧换新政策+海外增长，12分"
+        },
+        "capital": {
+          "score": 7,
+          "max": 20,
+          "detail": "跌幅-0.5%，资金小幅流出，7分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率13.0%，营收增速8.0%，空调龙头，高分红但增长慢，13分"
+        },
+        "technical": {
+          "score": 8,
+          "max": 15,
+          "detail": "小阳线收盘，涨幅+-0.5%，8分"
+        }
+      },
+      "score": 65
+    },
+    {
+      "date": "2026-06-24",
+      "type": "买入",
+      "code": "603259",
+      "name": "药明康德",
+      "shares": 100,
+      "price": 115.4,
+      "amount": 11540.0,
+      "pnl": 0,
+      "reason": "综合评分81/100（强烈买入）。估值18/25：PE=17.1 合理偏低，18分。产业16/20：行业:CXO，趋势:政策出清+出海加速，催化:生物安全法案搁浅，起诉国防部，16分。资金14/20：涨幅+8.6%，强势资金流入，18分; 涨幅>9%过热，追高风险-4分。基本面18/20：净利率37.4%，营收增速20.6%，CXO龙头，净利率37%，营收增速20%+，利空出清，18分。技术15/15：阳线收盘，涨幅+8.6%，12分; 收盘接近最高价（强度85%），+3分。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 18,
+          "max": 25,
+          "detail": "PE=17.1 合理偏低，18分"
+        },
+        "sector": {
+          "score": 16,
+          "max": 20,
+          "detail": "行业:CXO，趋势:政策出清+出海加速，催化:生物安全法案搁浅，起诉国防部，16分"
+        },
+        "capital": {
+          "score": 14,
+          "max": 20,
+          "detail": "涨幅+8.6%，强势资金流入，18分; 涨幅>9%过热，追高风险-4分"
+        },
+        "fundamental": {
+          "score": 18,
+          "max": 20,
+          "detail": "净利率37.4%，营收增速20.6%，CXO龙头，净利率37%，营收增速20%+，利空出清，18分"
+        },
+        "technical": {
+          "score": 15,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+8.6%，12分; 收盘接近最高价（强度85%），+3分"
+        }
+      },
+      "score": 81
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "600276",
+      "name": "恒瑞医药",
+      "shares": 300,
+      "price": 50.25,
+      "amount": 15075.0,
+      "net_amount": 15080.15,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.15,
+        "total": 5.15
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": false
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 200,
+      "price": 16.23,
+      "amount": 3246.0,
+      "net_amount": 3251.03,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.03,
+        "total": 5.03
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 100,
+      "price": 42.6,
+      "amount": 4260.0,
+      "net_amount": 4265.04,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.04,
+        "total": 5.04
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 200,
+      "price": 88.93,
+      "amount": 17786.0,
+      "net_amount": 17791.18,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.18,
+        "total": 5.18
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-26",
+      "type": "卖出",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 100,
+      "price": 39.34,
+      "amount": 3934.0,
+      "net_amount": 3926.99,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 1.97,
+        "transfer_fee": 0.04,
+        "total": 7.01
+      },
+      "pnl": -326.0,
+      "net_pnl": -333.01,
+      "reason": "止损卖出：亏损-7.7%超过-7%止损线。综合评分50/100。估值12/25，产业15/20，资金1/20，基本面12/20，技术0/15。",
+      "trigger": "stop_loss",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-5.6%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-5.6%，2分; 收盘接近最低价（强度5%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 50
+    },
+    {
+      "date": "2026-06-26",
+      "type": "买入",
+      "code": "002049",
+      "name": "紫光国微",
+      "shares": 100,
+      "price": 84.65,
+      "amount": 8465.0,
+      "net_amount": 8470.08,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.08,
+        "total": 5.08
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分56/100（趋势走坏·建议减仓）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速28.0%，稳健增长+4。产业15/20：行业:IC设计/FPGA，趋势:特种IC+AIoT需求回升，催化:国产FPGA进入服务器市场，15分。资金4/20：跌幅-3.3%，资金明显流出，4分。基本面13/20：净利率22.0%，营收增速28.0%，FPGA/特种IC双轮驱动，盈利稳定，13分。技术2/15：阴线收盘，跌幅-3.3%，2分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。【注意】该股票评分趋势走坏（falling_fast），较昨日-21分），建议谨慎控制仓位。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速28.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:IC设计/FPGA，趋势:特种IC+AIoT需求回升，催化:国产FPGA进入服务器市场，15分"
+        },
+        "capital": {
+          "score": 4,
+          "max": 20,
+          "detail": "跌幅-3.3%，资金明显流出，4分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率22.0%，营收增速28.0%，FPGA/特种IC双轮驱动，盈利稳定，13分"
+        },
+        "technical": {
+          "score": 2,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-3.3%，2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 56,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-26",
+      "type": "卖出",
+      "code": "600276",
+      "name": "恒瑞医药",
+      "shares": 300,
+      "price": 48.67,
+      "amount": 14601.0,
+      "net_amount": 14588.55,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 7.3,
+        "transfer_fee": 0.15,
+        "total": 12.45
+      },
+      "pnl": -474.0,
+      "net_pnl": -486.45,
+      "reason": "分析驱动卖出：评分39偏低。综合评分39/100。估值5/25，产业14/20，资金4/20，基本面16/20，技术0/15。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 5,
+          "max": 25,
+          "detail": "PE=39.8 偏贵，8分; PB=5.18 偏高，-3分修正"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:创新药，趋势:集采出清+创新药出海，催化:EMA受理，152亿美金BD合作，14分"
+        },
+        "capital": {
+          "score": 4,
+          "max": 20,
+          "detail": "跌幅-2.7%，资金明显流出，4分"
+        },
+        "fundamental": {
+          "score": 16,
+          "max": 20,
+          "detail": "净利率28.0%，营收增速14.7%，创新药占比62%+，BD出海，增速20%+，16分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-2.7%，2分; 收盘接近最低价（强度2%），-2分"
+        },
+        "policy": null
+      },
+      "score": 39
+    },
+    {
+      "date": "2026-07-01",
+      "type": "卖出",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 200,
+      "price": 19.33,
+      "amount": 3866.0,
+      "net_amount": 3859.03,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 1.93,
+        "transfer_fee": 0.04,
+        "total": 6.97
+      },
+      "pnl": 620.0,
+      "net_pnl": 613.03,
+      "reason": "止盈卖出：盈利19.1%达到15%止盈线。综合评分74/100。估值12/25，产业14/20，资金16/20，基本面10/20，技术12/15。",
+      "trigger": "take_profit",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 16,
+          "max": 20,
+          "detail": "涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+6.8%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 74
+    },
+    {
+      "date": "2026-07-01",
+      "type": "卖出",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 200,
+      "price": 107.23,
+      "amount": 21446.0,
+      "net_amount": 21429.71,
+      "fee": {
+        "commission": 5.36,
+        "stamp_tax": 10.72,
+        "transfer_fee": 0.21,
+        "total": 16.29
+      },
+      "pnl": 3660.0,
+      "net_pnl": 3643.71,
+      "reason": "止盈卖出：盈利20.6%达到15%止盈线。综合评分83/100。估值15/25，产业16/20，资金14/20，基本面13/20，技术15/15。",
+      "trigger": "take_profit",
+      "analysis": {
+        "valuation": {
+          "score": 15,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7"
+        },
+        "sector": {
+          "score": 16,
+          "max": 20,
+          "detail": "行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分"
+        },
+        "capital": {
+          "score": 14,
+          "max": 20,
+          "detail": "涨幅+10.0%，强势资金流入，18分; 涨幅>10%过热，追高风险-4分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分"
+        },
+        "technical": {
+          "score": 15,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+10.0%，12分; 收盘接近最高价（强度100%），+3分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 83
+    },
+    {
+      "date": "2026-07-01",
+      "type": "买入",
+      "code": "600030",
+      "name": "中信证券",
+      "shares": 700,
+      "price": 28.73,
+      "amount": 20111.0,
+      "net_amount": 20116.23,
+      "fee": {
+        "commission": 5.03,
+        "stamp_tax": 0,
+        "transfer_fee": 0.2,
+        "total": 5.23
+      },
+      "pnl": 0,
+      "reason": "综合评分63/100（持有/观望）。估值23/25：PE=12.6 低估，22分; PB=1.49 偏低，+1分修正。产业10/20：行业:券商，趋势:成交量依赖，催化:牛市弹性大，但周期性强，10分。资金10/20：涨幅+0.8%，资金温和流入，10分。基本面12/20：净利率30.0%，营收增速8.0%，券商龙头，周期性强，12分。技术8/15：小阳线收盘，涨幅+0.8%，8分。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 23,
+          "max": 25,
+          "detail": "PE=12.6 低估，22分; PB=1.49 偏低，+1分修正"
+        },
+        "sector": {
+          "score": 10,
+          "max": 20,
+          "detail": "行业:券商，趋势:成交量依赖，催化:牛市弹性大，但周期性强，10分"
+        },
+        "capital": {
+          "score": 10,
+          "max": 20,
+          "detail": "涨幅+0.8%，资金温和流入，10分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率30.0%，营收增速8.0%，券商龙头，周期性强，12分"
+        },
+        "technical": {
+          "score": 8,
+          "max": 15,
+          "detail": "小阳线收盘，涨幅+0.8%，8分"
+        },
+        "policy": null
+      },
+      "score": 63
+    },
+    {
+      "date": "2026-07-01",
+      "type": "买入",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 200,
+      "price": 40.84,
+      "amount": 8168.0,
+      "net_amount": 8173.08,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.08,
+        "total": 5.08
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分76/100（科技股·可买入）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4。产业15/20：行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分。资金15/20：涨幅+3.5%，资金积极流入，15分。基本面12/20：净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分。技术12/15：阳线收盘，涨幅+3.5%，12分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分"
+        },
+        "capital": {
+          "score": 15,
+          "max": 20,
+          "detail": "涨幅+3.5%，资金积极流入，15分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+3.5%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 76,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-30",
+      "type": "买入",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 900,
+      "price": 19.33,
+      "amount": 17397.0,
+      "net_amount": 17402.17,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.17,
+        "total": 5.17
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分74/100（科技股·可买入）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4。产业14/20：行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分。资金16/20：涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分。基本面10/20：净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分。技术12/15：阳线收盘，涨幅+6.8%，12分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 16,
+          "max": 20,
+          "detail": "涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+6.8%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 74,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-07-02",
+      "type": "卖出",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 900,
+      "price": 17.76,
+      "amount": 15984.0,
+      "net_amount": 15970.85,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 7.99,
+        "transfer_fee": 0.16,
+        "total": 13.15
+      },
+      "pnl": -1413.0,
+      "net_pnl": -1426.15,
+      "reason": "止损卖出：亏损-8.1%超过-7%止损线。综合评分47/100。估值12/25，产业14/20，资金1/20，基本面10/20，技术0/15。",
+      "trigger": "stop_loss",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-5.0%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-5.0%，2分; 收盘接近最低价（强度0%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 47
+    },
+    {
+      "date": "2026-07-02",
+      "type": "买入",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 100,
+      "price": 94.6,
+      "amount": 9460.0,
+      "net_amount": 9465.09,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.09,
+        "total": 5.09
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分55/100（趋势走坏·建议减仓）。估值15/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7。产业16/20：行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分。资金1/20：跌幅-7.7%，资金大幅流出，1分。基本面13/20：净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分。技术0/15：阴线收盘，跌幅-7.7%，2分; 收盘接近最低价（强度0%），-2分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。【注意】该股票评分趋势走坏（falling_2day），较昨日-28分），建议谨慎控制仓位。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 15,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7"
+        },
+        "sector": {
+          "score": 16,
+          "max": 20,
+          "detail": "行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-7.7%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-7.7%，2分; 收盘接近最低价（强度0%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 55,
+      "is_hot_tech": true
+    }
+  ],
+  "daily_nav": [
+    {
+      "date": "2026-06-24",
+      "total_assets": 100000.0,
+      "cash": 69905.0,
+      "holdings_value": 30095.0,
+      "cumulative_return": 0.0
+    },
+    {
+      "date": "2026-06-25",
+      "total_assets": 101756.0,
+      "cash": 29538.0,
+      "holdings_value": 72218.0,
+      "cumulative_return": 1.76
+    },
+    {
+      "date": "2026-06-26",
+      "total_assets": 101105.46,
+      "cash": 39583.46,
+      "holdings_value": 61522.0,
+      "cumulative_return": 1.11
+    },
+    {
+      "date": "2026-06-27",
+      "total_assets": 101105.46,
+      "cash": 39583.46,
+      "holdings_value": 61522.0,
+      "cumulative_return": 1.11
+    },
+    {
+      "date": "2026-06-28",
+      "total_assets": 101105.46,
+      "cash": 39583.46,
+      "holdings_value": 61522.0,
+      "cumulative_return": 1.11
+    },
+    {
+      "date": "2026-06-29",
+      "total_assets": 102811.46,
+      "cash": 39583.46,
+      "holdings_value": 63228.0,
+      "cumulative_return": 2.81
+    },
+    {
+      "date": "2026-07-01",
+      "total_assets": 104736.72,
+      "cash": 19180.72,
+      "holdings_value": 85556.0,
+      "cumulative_return": 4.74
+    },
+    {
+      "date": "2026-06-30",
+      "total_assets": 104932.72,
+      "cash": 19180.72,
+      "holdings_value": 85752.0,
+      "cumulative_return": 4.93
+    },
+    {
+      "date": "2026-07-02",
+      "total_assets": 102877.48,
+      "cash": 25686.48,
+      "holdings_value": 77191.0,
+      "cumulative_return": 2.88
+    }
+  ],
+  "watchlist": [
+    {
+      "code": "600519",
+      "name": "贵州茅台"
+    },
+    {
+      "code": "600036",
+      "name": "招商银行"
+    },
+    {
+      "code": "002594",
+      "name": "比亚迪"
+    },
+    {
+      "code": "300750",
+      "name": "宁德时代"
+    },
+    {
+      "code": "688981",
+      "name": "中芯国际"
+    },
+    {
+      "code": "600276",
+      "name": "恒瑞医药"
+    },
+    {
+      "code": "300059",
+      "name": "东方财富"
+    },
+    {
+      "code": "600030",
+      "name": "中信证券"
+    },
+    {
+      "code": "000651",
+      "name": "格力电器"
+    },
+    {
+      "code": "000333",
+      "name": "美的集团"
+    },
+    {
+      "code": "601318",
+      "name": "中国平安"
+    },
+    {
+      "code": "603259",
+      "name": "药明康德"
+    },
+    {
+      "code": "600900",
+      "name": "长江电力"
+    },
+    {
+      "code": "600031",
+      "name": "三一重工"
+    },
+    {
+      "code": "000002",
+      "name": "万科A"
+    },
+    {
+      "code": "688256",
+      "name": "寒武纪",
+      "hot_tech": true
+    },
+    {
+      "code": "688041",
+      "name": "海光信息",
+      "hot_tech": true
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "hot_tech": true
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "hot_tech": true
+    },
+    {
+      "code": "002230",
+      "name": "科大讯飞",
+      "hot_tech": true
+    },
+    {
+      "code": "300024",
+      "name": "机器人",
+      "hot_tech": true
+    },
+    {
+      "code": "002049",
+      "name": "紫光国微",
+      "hot_tech": true
+    }
+  ],
+  "trade_history": [
+    {
+      "date": "2026-06-24",
+      "type": "买入",
+      "code": "000651",
+      "name": "格力电器",
+      "shares": 500,
+      "price": 37.11,
+      "amount": 18555.0,
+      "pnl": 0,
+      "reason": "系统初始建仓",
+      "trigger": "init",
+      "analysis": {},
+      "score": 0
+    },
+    {
+      "date": "2026-06-24",
+      "type": "买入",
+      "code": "603259",
+      "name": "药明康德",
+      "shares": 100,
+      "price": 115.4,
+      "amount": 11540.0,
+      "pnl": 0,
+      "reason": "系统初始建仓",
+      "trigger": "init",
+      "analysis": {},
+      "score": 0
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "600276",
+      "name": "恒瑞医药",
+      "shares": 300,
+      "price": 50.25,
+      "amount": 15075.0,
+      "net_amount": 15080.15,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.15,
+        "total": 5.15
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": false
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 200,
+      "price": 16.23,
+      "amount": 3246.0,
+      "net_amount": 3251.03,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.03,
+        "total": 5.03
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 100,
+      "price": 42.6,
+      "amount": 4260.0,
+      "net_amount": 4265.04,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.04,
+        "total": 5.04
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-25",
+      "type": "买入",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 200,
+      "price": 88.93,
+      "amount": 17786.0,
+      "net_amount": 17791.18,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.18,
+        "total": 5.18
+      },
+      "pnl": 0,
+      "reason": "自愈：交易记录缺失，已根据 holdings 重建",
+      "trigger": "self_heal",
+      "analysis": {},
+      "score": 0,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-26",
+      "type": "卖出",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 100,
+      "price": 39.34,
+      "amount": 3934.0,
+      "net_amount": 3926.99,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 1.97,
+        "transfer_fee": 0.04,
+        "total": 7.01
+      },
+      "pnl": -326.0,
+      "net_pnl": -333.01,
+      "reason": "止损卖出：亏损-7.7%超过-7%止损线。综合评分50/100。估值12/25，产业15/20，资金1/20，基本面12/20，技术0/15。",
+      "trigger": "stop_loss",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-5.6%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-5.6%，2分; 收盘接近最低价（强度5%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 50
+    },
+    {
+      "date": "2026-06-26",
+      "type": "买入",
+      "code": "002049",
+      "name": "紫光国微",
+      "shares": 100,
+      "price": 84.65,
+      "amount": 8465.0,
+      "net_amount": 8470.08,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.08,
+        "total": 5.08
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分56/100（趋势走坏·建议减仓）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速28.0%，稳健增长+4。产业15/20：行业:IC设计/FPGA，趋势:特种IC+AIoT需求回升，催化:国产FPGA进入服务器市场，15分。资金4/20：跌幅-3.3%，资金明显流出，4分。基本面13/20：净利率22.0%，营收增速28.0%，FPGA/特种IC双轮驱动，盈利稳定，13分。技术2/15：阴线收盘，跌幅-3.3%，2分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。【注意】该股票评分趋势走坏（falling_fast），较昨日-21分），建议谨慎控制仓位。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速28.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:IC设计/FPGA，趋势:特种IC+AIoT需求回升，催化:国产FPGA进入服务器市场，15分"
+        },
+        "capital": {
+          "score": 4,
+          "max": 20,
+          "detail": "跌幅-3.3%，资金明显流出，4分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率22.0%，营收增速28.0%，FPGA/特种IC双轮驱动，盈利稳定，13分"
+        },
+        "technical": {
+          "score": 2,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-3.3%，2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 56,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-26",
+      "type": "卖出",
+      "code": "600276",
+      "name": "恒瑞医药",
+      "shares": 300,
+      "price": 48.67,
+      "amount": 14601.0,
+      "net_amount": 14588.55,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 7.3,
+        "transfer_fee": 0.15,
+        "total": 12.45
+      },
+      "pnl": -474.0,
+      "net_pnl": -486.45,
+      "reason": "分析驱动卖出：评分39偏低。综合评分39/100。估值5/25，产业14/20，资金4/20，基本面16/20，技术0/15。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 5,
+          "max": 25,
+          "detail": "PE=39.8 偏贵，8分; PB=5.18 偏高，-3分修正"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:创新药，趋势:集采出清+创新药出海，催化:EMA受理，152亿美金BD合作，14分"
+        },
+        "capital": {
+          "score": 4,
+          "max": 20,
+          "detail": "跌幅-2.7%，资金明显流出，4分"
+        },
+        "fundamental": {
+          "score": 16,
+          "max": 20,
+          "detail": "净利率28.0%，营收增速14.7%，创新药占比62%+，BD出海，增速20%+，16分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-2.7%，2分; 收盘接近最低价（强度2%），-2分"
+        },
+        "policy": null
+      },
+      "score": 39
+    },
+    {
+      "date": "2026-07-01",
+      "type": "卖出",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 200,
+      "price": 19.33,
+      "amount": 3866.0,
+      "net_amount": 3859.03,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 1.93,
+        "transfer_fee": 0.04,
+        "total": 6.97
+      },
+      "pnl": 620.0,
+      "net_pnl": 613.03,
+      "reason": "止盈卖出：盈利19.1%达到15%止盈线。综合评分74/100。估值12/25，产业14/20，资金16/20，基本面10/20，技术12/15。",
+      "trigger": "take_profit",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 16,
+          "max": 20,
+          "detail": "涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+6.8%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 74
+    },
+    {
+      "date": "2026-07-01",
+      "type": "卖出",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 200,
+      "price": 107.23,
+      "amount": 21446.0,
+      "net_amount": 21429.71,
+      "fee": {
+        "commission": 5.36,
+        "stamp_tax": 10.72,
+        "transfer_fee": 0.21,
+        "total": 16.29
+      },
+      "pnl": 3660.0,
+      "net_pnl": 3643.71,
+      "reason": "止盈卖出：盈利20.6%达到15%止盈线。综合评分83/100。估值15/25，产业16/20，资金14/20，基本面13/20，技术15/15。",
+      "trigger": "take_profit",
+      "analysis": {
+        "valuation": {
+          "score": 15,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7"
+        },
+        "sector": {
+          "score": 16,
+          "max": 20,
+          "detail": "行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分"
+        },
+        "capital": {
+          "score": 14,
+          "max": 20,
+          "detail": "涨幅+10.0%，强势资金流入，18分; 涨幅>10%过热，追高风险-4分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分"
+        },
+        "technical": {
+          "score": 15,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+10.0%，12分; 收盘接近最高价（强度100%），+3分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 83
+    },
+    {
+      "date": "2026-07-01",
+      "type": "买入",
+      "code": "600030",
+      "name": "中信证券",
+      "shares": 700,
+      "price": 28.73,
+      "amount": 20111.0,
+      "net_amount": 20116.23,
+      "fee": {
+        "commission": 5.03,
+        "stamp_tax": 0,
+        "transfer_fee": 0.2,
+        "total": 5.23
+      },
+      "pnl": 0,
+      "reason": "综合评分63/100（持有/观望）。估值23/25：PE=12.6 低估，22分; PB=1.49 偏低，+1分修正。产业10/20：行业:券商，趋势:成交量依赖，催化:牛市弹性大，但周期性强，10分。资金10/20：涨幅+0.8%，资金温和流入，10分。基本面12/20：净利率30.0%，营收增速8.0%，券商龙头，周期性强，12分。技术8/15：小阳线收盘，涨幅+0.8%，8分。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 23,
+          "max": 25,
+          "detail": "PE=12.6 低估，22分; PB=1.49 偏低，+1分修正"
+        },
+        "sector": {
+          "score": 10,
+          "max": 20,
+          "detail": "行业:券商，趋势:成交量依赖，催化:牛市弹性大，但周期性强，10分"
+        },
+        "capital": {
+          "score": 10,
+          "max": 20,
+          "detail": "涨幅+0.8%，资金温和流入，10分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率30.0%，营收增速8.0%，券商龙头，周期性强，12分"
+        },
+        "technical": {
+          "score": 8,
+          "max": 15,
+          "detail": "小阳线收盘，涨幅+0.8%，8分"
+        },
+        "policy": null
+      },
+      "score": 63
+    },
+    {
+      "date": "2026-07-01",
+      "type": "买入",
+      "code": "002230",
+      "name": "科大讯飞",
+      "shares": 200,
+      "price": 40.84,
+      "amount": 8168.0,
+      "net_amount": 8173.08,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.08,
+        "total": 5.08
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分76/100（科技股·可买入）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4。产业15/20：行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分。资金15/20：涨幅+3.5%，资金积极流入，15分。基本面12/20：净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分。技术12/15：阳线收盘，涨幅+3.5%，12分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速25.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 15,
+          "max": 20,
+          "detail": "行业:AI应用/大模型，趋势:星火大模型商业化落地，催化:教育/医疗/政企订单加速，15分"
+        },
+        "capital": {
+          "score": 15,
+          "max": 20,
+          "detail": "涨幅+3.5%，资金积极流入，15分"
+        },
+        "fundamental": {
+          "score": 12,
+          "max": 20,
+          "detail": "净利率8.0%，营收增速25.0%，星火大模型商业化早期，营收增速25%+，12分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+3.5%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 76,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-06-30",
+      "type": "买入",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 900,
+      "price": 19.33,
+      "amount": 17397.0,
+      "net_amount": 17402.17,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.17,
+        "total": 5.17
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分74/100（科技股·可买入）。估值12/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4。产业14/20：行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分。资金16/20：涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分。基本面10/20：净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分。技术12/15：阳线收盘，涨幅+6.8%，12分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 16,
+          "max": 20,
+          "detail": "涨幅+6.8%，强势资金流入，18分; 涨幅偏大，追高风险-2分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 12,
+          "max": 15,
+          "detail": "阳线收盘，涨幅+6.8%，12分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 74,
+      "is_hot_tech": true
+    },
+    {
+      "date": "2026-07-02",
+      "type": "卖出",
+      "code": "300024",
+      "name": "机器人",
+      "shares": 900,
+      "price": 17.76,
+      "amount": 15984.0,
+      "net_amount": 15970.85,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 7.99,
+        "transfer_fee": 0.16,
+        "total": 13.15
+      },
+      "pnl": -1413.0,
+      "net_pnl": -1426.15,
+      "reason": "止损卖出：亏损-8.1%超过-7%止损线。综合评分47/100。估值12/25，产业14/20，资金1/20，基本面10/20，技术0/15。",
+      "trigger": "stop_loss",
+      "analysis": {
+        "valuation": {
+          "score": 12,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速20.0%，稳健增长+4"
+        },
+        "sector": {
+          "score": 14,
+          "max": 20,
+          "detail": "行业:机器人/AI，趋势:人形机器人产业化前夜，催化:Optimus/Figure量产预期，14分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-5.0%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 10,
+          "max": 20,
+          "detail": "净利率5.0%，营收增速20.0%，机器人业务起量中，净利率仍低，10分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-5.0%，2分; 收盘接近最低价（强度0%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 47
+    },
+    {
+      "date": "2026-07-02",
+      "type": "买入",
+      "code": "603019",
+      "name": "中科曙光",
+      "shares": 100,
+      "price": 94.6,
+      "amount": 9460.0,
+      "net_amount": 9465.09,
+      "fee": {
+        "commission": 5.0,
+        "stamp_tax": 0,
+        "transfer_fee": 0.09,
+        "total": 5.09
+      },
+      "pnl": 0,
+      "reason": "【科技股·专属10%仓位池】综合评分55/100（趋势走坏·建议减仓）。估值15/25：科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7。产业16/20：行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分。资金1/20：跌幅-7.7%，资金大幅流出，1分。基本面13/20：净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分。技术0/15：阴线收盘，跌幅-7.7%，2分; 收盘接近最低价（强度0%），-2分。时政分析：时政分析：未检测到明确政策信号，中性，得分10/20。【注意】该股票评分趋势走坏（falling_2day），较昨日-28分），建议谨慎控制仓位。",
+      "trigger": "analysis",
+      "analysis": {
+        "valuation": {
+          "score": 15,
+          "max": 25,
+          "detail": "科技股估值底分 8（不适用PE绝对值体系）; 营收增速30.0%，高速增长+7"
+        },
+        "sector": {
+          "score": 16,
+          "max": 20,
+          "detail": "行业:算力基础设施，趋势:东数西算+智算中心建设，催化:智算服务器订单爆满，液冷渗透，16分"
+        },
+        "capital": {
+          "score": 1,
+          "max": 20,
+          "detail": "跌幅-7.7%，资金大幅流出，1分"
+        },
+        "fundamental": {
+          "score": 13,
+          "max": 20,
+          "detail": "净利率12.0%，营收增速30.0%，智算服务器放量，营收增速30%+，13分"
+        },
+        "technical": {
+          "score": 0,
+          "max": 15,
+          "detail": "阴线收盘，跌幅-7.7%，2分; 收盘接近最低价（强度0%），-2分"
+        },
+        "policy": {
+          "score": 10,
+          "max": 20,
+          "detail": "时政分析：未检测到明确政策信号，中性，得分10/20"
+        }
+      },
+      "score": 55,
+      "is_hot_tech": true
+    }
+  ]
+}

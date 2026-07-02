@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时政分析 | 科技股专属 · 股票分析指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-muted: #64748b;
+      --primary: #2563eb; --primary-light: #dbeafe; --border: #e2e8f0;
+      --shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
+      --pos: #16a34a; --pos-bg: #f0fdf4; --pos-border: #bbf7d0;
+      --neg: #dc2626; --neg-bg: #fef2f2; --neg-border: #fecaca;
+      --neu: #64748b; --neu-bg: #f1f5f9; --neu-border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.8rem; font-weight: 700; }
+    header h1 .tag { font-size: 1rem; background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+    header p { color: var(--text-muted); margin-top: 6px; }
+    .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .card h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.1rem; margin: 20px 0 10px; color: #334155; }
+    .card p { margin-bottom: 12px; color: #475569; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .nav-bar a { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--primary); font-weight: 600; text-decoration: none; transition: background .2s; }
+    .nav-bar a:hover { background: var(--primary-light); }
+    .nav-bar .disabled { opacity: .5; pointer-events: none; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    .score-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .badge-pos { background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); }
+    .badge-neg { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
+    .badge-neu { background: var(--neu-bg); color: var(--neu); border: 1px solid var(--neu-border); }
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-mid  { background: #fef9c3; color: #854d0e; }
+    .badge-low  { background: #fee2e2; color: #991b1b; }
+    code { background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: .9em; color: #334155; }
+    .keyword { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .82rem; margin: 3px 4px; font-weight: 500; }
+    .kw-pos { background: var(--pos-bg); color: #166534; border: 1px solid var(--pos-border); }
+    .kw-neg { background: var(--neg-bg); color: #991b1b; border: 1px solid var(--neg-border); }
+    .news-item { padding: 12px 14px; border-radius: 10px; margin: 8px 0; border: 1px solid var(--border); background: #fafbfc; }
+    .news-item .meta { font-size: .78rem; color: var(--text-muted); margin-top: 4px; }
+    .footer { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 40px; padding: 20px; }
+    .footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 时政分析<span class="tag">🔋 科技股专属</span></h1>
+      <p>满分 20 分 | v2.3 新增维度</p>
+    </header>
+
+    <div class="nav-bar">
+      <a href="stock-analysis-guide.html">← 返回首页</a>
+      <div>
+        <a href="guide-detail-technical.html">← 上一项</a>
+        <a href="#" class="disabled">下一项 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📰 时政分析（20 分）</h2>
+      <p>时政维度回答：<strong>政策和产业新闻对这只科技股是利好还是利空？</strong>这是 v2.3 新增的第 6 个维度，<strong>仅对热门科技股（hot_tech=true）有效</strong>，且计入科技股总分。</p>
+      <p>数据源：<code>news_cache.json</code>（由 <code>fetch_news.py</code> 通过 tdx-connector 拉取，写入内存缓存）。每只科技股保留最近 3 条命中新闻，仪表盘"🔋 热门科技股"专区直接展示。</p>
+    </div>
+
+    <div class="card">
+      <h2>🟢 正面政策关键词</h2>
+      <p>命中即加分，单条 +3 分，上限 +10 分：</p>
+      <div>
+        <span class="keyword kw-pos">补贴</span>
+        <span class="keyword kw-pos">扶持</span>
+        <span class="keyword kw-pos">专项债</span>
+        <span class="keyword kw-pos">新基建</span>
+        <span class="keyword kw-pos">数字经济</span>
+        <span class="keyword kw-pos">国产替代</span>
+        <span class="keyword kw-pos">自主创新</span>
+        <span class="keyword kw-pos">算力枢纽</span>
+        <span class="keyword kw-pos">人工智能+</span>
+        <span class="keyword kw-pos">半导体产业基金</span>
+        <span class="keyword kw-pos">科创板</span>
+        <span class="keyword kw-pos">北交所</span>
+        <span class="keyword kw-pos">专精特新</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔴 负面政策关键词</h2>
+      <p>命中即减分，单条 -4 分，上限 -10 分：</p>
+      <div>
+        <span class="keyword kw-neg">制裁</span>
+        <span class="keyword kw-neg">实体清单</span>
+        <span class="keyword kw-neg">出口管制</span>
+        <span class="keyword kw-neg">技术封锁</span>
+        <span class="keyword kw-neg">补贴退坡</span>
+        <span class="keyword kw-neg">反垄断</span>
+        <span class="keyword kw-neg">数据安全审查</span>
+        <span class="keyword kw-neg">美国限制</span>
+        <span class="keyword kw-neg">荷兰光刻机</span>
+        <span class="keyword kw-neg">ASML</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 评分公式</h2>
+      <p>时政分采用"基准分 + 加分 - 减分"模型：</p>
+      <table>
+        <tr><th>步骤</th><th>公式</th><th>说明</th></tr>
+        <tr><td>基准分</td><td><code>10 分</code></td><td>中性默认，反映"无消息就是中性"</td></tr>
+        <tr><td>加分</td><td><code>min(10, 正向关键词数 × 3)</code></td><td>每条正向 +3 分，上限 +10（20封顶）</td></tr>
+        <tr><td>减分</td><td><code>min(10, 负向关键词数 × 4)</code></td><td>每条负向 -4 分，上限 -10（0保底）</td></tr>
+        <tr><td>最终分</td><td><code>max(0, min(20, score))</code></td><td>裁剪到 [0, 20] 区间</td></tr>
+      </table>
+      <h3>示例</h3>
+      <p><strong>海光信息 13/20：</strong>"国产替代加速" 命中正向关键词 +3 → 10+3=13 分，标记为 <span class="score-badge badge-pos">利好</span>。</p>
+      <p><strong>机器人 10/20：</strong>近期 3 条新闻均未命中关键词，<span class="score-badge badge-neu">中性</span>。</p>
+      <p><strong>若寒武纪被美国列入实体清单：</strong>"实体清单" 命中负向 -4 → 10-4=6 分，<span class="score-badge badge-neg">利空</span>，触发建议降级。</p>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ 时政分如何影响科技股决策</h2>
+      <p>时政分不只展示，更直接介入交易系统：</p>
+      <table>
+        <tr><th>时政分</th><th>对建议分级的影响</th></tr>
+        <tr><td><span class="score-badge badge-high">≥ 18 强催化</span></td><td>"买入/观望" 升级为 <strong>"科技股·政策强催化·强烈买入"</strong>；买入门槛 45 降至 40</td></tr>
+        <tr><td><span class="score-badge badge-pos">15-17 利好</span></td><td>原"持有/观望"若总分 ≥ 50 升级为 <strong>"科技股·政策利好·建议买入"</strong></td></tr>
+        <tr><td><span class="score-badge badge-neu">6-14 中性</span></td><td>不参与建议调整</td></tr>
+        <tr><td><span class="score-badge badge-neg">≤ 5 风险</span></td><td>所有含"买入"建议降级为 <strong>"科技股·政策风险·谨慎买入"</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>📰 仪表盘上的呈现</h2>
+      <p>"🔋 热门科技股"专区每只卡片底部会展示 3 条最新新闻：</p>
+      <div class="news-item">
+        <div><span class="score-badge badge-pos">✓ 利好</span> <strong>国产替代加速：海光信息流片良率突破 95%</strong></div>
+        <div class="meta">2026-06-25 09:30 · 关键词：国产替代</div>
+      </div>
+      <div class="news-item">
+        <div><span class="score-badge badge-neu">○ 中性</span> <strong>中科曙光发布智算服务器新品</strong></div>
+        <div class="meta">2026-06-24 14:00 · 无关键词命中</div>
+      </div>
+      <div class="news-item">
+        <div><span class="score-badge badge-neg">✗ 利空</span> <strong>美国考虑扩大对华 AI 芯片出口管制</strong></div>
+        <div class="meta">2026-06-23 22:15 · 关键词：出口管制、美国限制</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ 数据更新机制</h2>
+      <p>由 <code>fetch_news.py</code> 负责拉取，通过 tdx-connector 的 <code>wenda_news_query</code> MCP 工具查询。每只科技股用"股票名/代码"作关键词，拉最近 10 条资讯。</p>
+      <p>MCP 不可用时，使用内置种子新闻（17 条）兜底——保证 dashboard 不会因拉不到新闻而空白。</p>
+      <p>已接入 <code>daily_runner.py</code>，每个交易日 15:35 自动化执行：</p>
+      <p style="text-align:center;margin:0"><code>fetch_market → validate_data → fetch_news → trade_engine → generate_dashboard</code></p>
+    </div>
+
+    <div class="footer">
+      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
+      <p style="margin-top:8px;color:#94a3b8">v2.3 · 时政分析维度 · 2026-06-25</p>
+    </div>
+  </div>
+</body>
+</html>
