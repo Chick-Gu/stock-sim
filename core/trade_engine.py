@@ -26,9 +26,17 @@ import os
 from datetime import datetime, date, timedelta
 from pathlib import Path
 
-# 导入分析引擎
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import analysis_engine as ae
+# 添加项目根目录到 sys.path
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
+
+import core.analysis_engine as ae
+from config.settings import (
+    HOT_TECH_BUY_THRESHOLD, HOT_TECH_BUY_THRESHOLD_LOOSE,
+    HOT_TECH_MAX_HOLDINGS, HOT_TECH_BUDGET_RATIO,
+    MAX_HOLDINGS, POSITION_RATIO, MIN_CASH_RESERVE, MIN_CASH_RESERVE_TECH,
+)
 
 
 def load_json(path):
@@ -268,9 +276,9 @@ def apply_trading(portfolio, market_data, today_str):
         if is_hot:
             # 科技股：独立通道，阈值 45（v2.3 降门槛）
             # 若时政政策利好(pol_s>=15)，再降 5 分
-            ht_threshold = 45
+            ht_threshold = HOT_TECH_BUY_THRESHOLD
             if analysis.get('policy_score', 0) >= 15:
-                ht_threshold = 40
+                ht_threshold = HOT_TECH_BUY_THRESHOLD_LOOSE
             if analysis['total_score'] >= ht_threshold:
                 hot_tech_candidates.append(analysis)
                 print(f"  🔋 {analysis['name']}({code}) [科技股] 评分 {analysis['total_score']}/100 — 达到科技股买入线{ht_threshold}")
@@ -293,13 +301,13 @@ def apply_trading(portfolio, market_data, today_str):
     hv = sum(portfolio['holdings'][c]['shares'] * mkt.get(c, mkt.get(ae.get_bare_code(c), {'price': 0}))['price']
              for c in portfolio['holdings'] if c in mkt or ae.get_bare_code(c) in mkt)
     total = portfolio['cash'] + hv
-    budget = total * 0.20  # 每笔仓位 20% 总资产
+    budget = total * POSITION_RATIO  # 每笔仓位 20% 总资产
 
     for analysis in candidates:
-        if len(portfolio['holdings']) >= 5:
+        if len(portfolio['holdings']) >= MAX_HOLDINGS:
             print(f"  ⛔ 持仓已达上限5只，停止普通买入")
             break
-        if portfolio['cash'] < 20000:
+        if portfolio['cash'] < MIN_CASH_RESERVE:
             print(f"  ⛔ 现金不足¥20,000，停止普通买入")
             break
 
@@ -379,7 +387,7 @@ def apply_trading(portfolio, market_data, today_str):
         hot_tech_candidates.sort(key=lambda a: (a['price'] * 100, -a['total_score']))
 
         # 科技股独立预算：总资产的20%（v2.3 提升至20%，原 10% 难以买入高价科创板）
-        hot_tech_budget = round(total * 0.20, 2)
+        hot_tech_budget = round(total * HOT_TECH_BUDGET_RATIO, 2)
         # 已用于科技股的金额
         hot_tech_spent = 0
         # 当前已持有的科技股数量
@@ -387,7 +395,7 @@ def apply_trading(portfolio, market_data, today_str):
             1 for c, h in portfolio['holdings'].items()
             if h.get('is_hot_tech', False) or ae.get_bare_code(c) in ae.HOT_TECH_CODES
         )
-        HOT_TECH_MAX = 3  # 最多持有3只科技股
+        HOT_TECH_MAX = HOT_TECH_MAX_HOLDINGS  # 最多持有3只科技股
 
         print(f"  [科技股池] 预算¥{hot_tech_budget:,.0f}（占总资产15%）| 已用¥{hot_tech_spent:,.0f} | 已持仓{hot_tech_holding_count}只")
         print(f"  [科技股池] 当前现金¥{portfolio['cash']:,.0f} | 候选{len(hot_tech_candidates)}只 | 上限{HOT_TECH_MAX}只")
@@ -399,7 +407,7 @@ def apply_trading(portfolio, market_data, today_str):
             if hot_tech_holding_count >= HOT_TECH_MAX:
                 print(f"  ⛔ 科技股持仓已达上限{HOT_TECH_MAX}只，停止科技股买入")
                 break
-            if portfolio['cash'] < 5000:
+            if portfolio['cash'] < MIN_CASH_RESERVE_TECH:
                 print(f"  ⛔ 现金不足¥5,000，停止科技股买入")
                 break
 

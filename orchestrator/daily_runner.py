@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-A股模拟炒股 · 每日自动化主控脚本
-运行: python daily_runner.py
+A股模拟炒股 · 每日自动化主控脚本 v1.1
+运行: python -m orchestrator.daily_runner
 """
 
 import json
@@ -11,39 +11,27 @@ import os
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-# ─── 路径配置 ───────────────────────────────────────────────
-BASE_DIR      = Path(__file__).parent
-PORTFOLIO     = BASE_DIR / "portfolio.json"
-MARKET_FILE   = BASE_DIR / "market_data.json"
-REPORTS_DIR   = BASE_DIR / "reports"
-FETCH_SCRIPT    = BASE_DIR / "fetch_market.py"
-NEWS_SCRIPT     = BASE_DIR / "fetch_news.py"
-ENGINE_SCRIPT   = BASE_DIR / "trade_engine.py"
-DASHBOARD_SCRIPT = BASE_DIR / "generate_dashboard.py"
-VALIDATE_SCRIPT = BASE_DIR / "validate_data.py"
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
 
-WESTOCK_JS = r"C:\Users\工作\.workbuddy\plugins\marketplaces\experts\plugins\stock-partner-team\skills\westock-data\scripts\index.js"
-NODE_BIN   = r"C:\Users\工作\.workbuddy\binaries\node\versions\22.22.2\node.exe"
-PYTHON_BIN = r"C:\Users\工作\.workbuddy\binaries\python\versions\3.13.12\python.exe"
+from config.settings import (
+    PROJECT_ROOT, PORTFOLIO_PATH, MARKET_DATA_PATH, REPORTS_DIR,
+    NODE_BIN, PYTHON_BIN, WESTOCK_JS, A_SHARE_HOLIDAYS_2026,
+)
+
+# ─── 路径配置 ───────────────────────────────────────────────
+BASE_DIR      = PROJECT_ROOT
+PORTFOLIO     = PORTFOLIO_PATH
+MARKET_FILE   = MARKET_DATA_PATH
+FETCH_SCRIPT    = BASE_DIR / "data" / "fetch_market.py"
+NEWS_SCRIPT     = BASE_DIR / "data" / "fetch_news.py"
+ENGINE_SCRIPT   = BASE_DIR / "core" / "trade_engine.py"
+DASHBOARD_SCRIPT = BASE_DIR / "dashboard" / "generate.py"
+VALIDATE_SCRIPT = BASE_DIR / "data" / "validate_data.py"
 
 TODAY = date.today().isoformat()
 
-
-# ─── 2026 A 股交易日历 ───────────────────────────────────────
-# 数据源：上海证券交易所《关于2026年部分节假日休市安排的通知》
-# (上证公告〔2025〕45号, 2025-12-22 发布)
-# 所有休市日期均为"非交易日"。周休（周六/周日）由 is_trading_day() 中的 weekday() 自行判断。
-A_SHARE_HOLIDAYS_2026 = {
-    '2026-01-01', '2026-01-02', '2026-01-03',                       # 元旦
-    '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18',         # 春节
-    '2026-02-19', '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
-    '2026-04-04', '2026-04-05', '2026-04-06',                       # 清明
-    '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',  # 劳动节
-    '2026-06-19', '2026-06-20', '2026-06-21',                       # 端午
-    '2026-09-25', '2026-09-26', '2026-09-27',                       # 中秋
-    '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04',         # 国庆
-    '2026-10-05', '2026-10-06', '2026-10-07',
-}
 
 
 # 智能日期：凌晨 0-9 点运行应使用前一交易日作为"今日"（避免过午夜日期漂移）

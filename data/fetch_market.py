@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-行情采集脚本 v1.0
+行情采集脚本 v1.1
 从 westock-data 读取真实行情，输出 market_data.json 供交易引擎使用
-运行: python fetch_market.py <portfolio.json> <output_market.json>
+运行: python -m data.fetch_market <portfolio.json> <output_market.json>
 """
 
 import json
@@ -12,8 +12,11 @@ import re
 from datetime import date
 from pathlib import Path
 
-WESTOCK_JS = r"C:\Users\工作\.workbuddy\plugins\marketplaces\experts\plugins\stock-partner-team\skills\westock-data\scripts\index.js"
-NODE_BIN   = r"C:\Users\工作\.workbuddy\binaries\node\versions\22.22.2\node.exe"
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
+
+from config.settings import WESTOCK_JS, NODE_BIN, INDEX_CODES
 
 
 def query_quotes(codes):
@@ -89,7 +92,6 @@ def main():
 
     # 加市场前缀
     # 指数代码特殊处理：000001=上证指数, 000300=沪深300, 000016=上证50, 000905=中证500 等
-    INDEX_CODES = {'000001', '000300', '000016', '000905', '000852', '399001', '399006', '399005'}
     def add_prefix(code):
         if code.startswith(("sh", "sz", "bj", "hk", "us")):
             return code

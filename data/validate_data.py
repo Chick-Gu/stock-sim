@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 """
-A股模拟炒股 · 数据校验脚本 v1.0
+A股模拟炒股 · 数据校验脚本 v1.1
 =================================
-每日采集行情后自动运行，检查数据质量：
-  1. 价格合理性（非零、非负、在涨跌停范围内）
-  2. PE/PB 合理性（非极端异常值）
-  3. 数据完整性（必填字段不缺失）
-  4. 数据新鲜度（日期是否为今天）
-  5. 交叉验证（抽查 N 只与 westock-data 实时对比）
+每日采集行情后自动运行，检查数据质量。
 
-用法: python validate_data.py [market_data.json] [抽查数量]
+用法: python -m data.validate_data [market_data.json] [抽查数量]
 """
 
 import json
@@ -17,9 +12,13 @@ import os
 import sys
 import subprocess
 from datetime import date, datetime
+from pathlib import Path
 
-NODE_BIN   = r"C:\Users\工作\.workbuddy\binaries\node\versions\22.22.2\node.exe"
-WESTOCK_JS = r"C:\Users\工作\.workbuddy\plugins\marketplaces\experts\plugins\stock-partner-team\skills\westock-data\scripts\index.js"
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
+
+from config.settings import NODE_BIN, WESTOCK_JS
 
 # 涨跌停板（主板10%，创业板/科创板20%）
 def get_price_limit(code):

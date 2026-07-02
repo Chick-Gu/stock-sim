@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-A股模拟炒股 — 美观HTML仪表盘生成器
+A股模拟炒股 — 美观HTML仪表盘生成器 v1.1
 读取 portfolio.json + market_data.json，生成自包含HTML仪表盘
 """
 
 import json, os, sys
 from datetime import datetime, date
+from pathlib import Path
 
-# 导入分析引擎
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import analysis_engine as ae
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
+
+import core.analysis_engine as ae
 
 # ═══════════════════════════════════════════════════
 #  数据工具

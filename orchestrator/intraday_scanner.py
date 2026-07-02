@@ -1,28 +1,14 @@
 #!/usr/bin/env python3
 """
-A股模拟炒股 · 盘中扫描脚本 v1.2
+A股模拟炒股 · 盘中扫描脚本 v1.3
 ================================
-盘中多次运行，检测持仓/观察列表评分突变，输出预警；
-同时将实时行情同步到 market_data.json 并重新生成仪表盘 HTML。
-可选 --auto-trade 启用盘中自动交易（复用 trade_engine.apply_trading）。
+盘中多次运行，检测持仓/观察列表评分突变，输出预警。
 
 用法:
-  python intraday_scanner.py              # 默认模式：对比昨收评分
-  python intraday_scanner.py --save-base  # 保存当前评分为基线（开盘后30分钟调用）
-  python intraday_scanner.py --compare    # 对比基线并输出预警 + 同步行情 + 刷仪表盘（盘中多次调用）
-  python intraday_scanner.py --compare --auto-trade  # 对比基线+预警，同时调用交易引擎自动买卖
-
-预警规则:
-  - 持仓评分单小时跌≥8分  → 🔴紧急减仓预警
-  - 持仓评分单小时跌≥5分  → 🟡关注预警
-  - 观察列表评分单小时涨≥8分 → 🟢关注买入机会
-  - 价格单小时涨跌幅≥5%   → 📈价格异动
-
-自动交易规则（仅 --auto-trade 模式生效，14:50尾盘推荐）:
-  - 卖出：评分<40 / 亏损>7% / 盈利>15% / 持有>20天且评分<50
-  - 买入：观察列表评分≥65分，按评分从高到低买，每笔≤总资产20%，最多持仓5只
-  - 科技股：独立通道，评分≥45分（政策利好≥40分），最多3只
-  - 与 15:35 daily_runner 允许重复决策（用户已知情）
+  python -m orchestrator.intraday_scanner              # 默认模式：对比昨收评分
+  python -m orchestrator.intraday_scanner --save-base  # 保存当前评分为基线
+  python -m orchestrator.intraday_scanner --compare    # 对比基线并输出预警
+  python -m orchestrator.intraday_scanner --compare --auto-trade  # 对比基线+自动买卖
 """
 
 import json
@@ -32,17 +18,21 @@ import subprocess
 from datetime import datetime, date
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import analysis_engine as ae
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
 
-PORTFOLIO    = Path(__file__).parent / "portfolio.json"
-MARKET_FILE  = Path(__file__).parent / "market_data.json"
-BASELINE_FILE = Path(__file__).parent / "reports" / "intraday_baseline.json"
-ALERT_FILE   = Path(__file__).parent / "reports" / f"intraday_alert_{date.today().isoformat()}.md"
-DASHBOARD_SCRIPT = Path(__file__).parent / "generate_dashboard.py"
-PYTHON_BIN   = r"C:\Users\工作\.workbuddy\binaries\python\versions\3.13.12\python.exe"
-WESTOCK_JS   = r"C:\Users\工作\.workbuddy\plugins\marketplaces\experts\plugins\stock-partner-team\skills\westock-data\scripts\index.js"
-NODE_BIN     = r"C:\Users\工作\.workbuddy\binaries\node\versions\22.22.2\node.exe"
+import core.analysis_engine as ae
+from config.settings import (
+    PROJECT_ROOT, PORTFOLIO_PATH, MARKET_DATA_PATH, REPORTS_DIR,
+    PYTHON_BIN, WESTOCK_JS, NODE_BIN,
+)
+
+PORTFOLIO    = PORTFOLIO_PATH
+MARKET_FILE  = MARKET_DATA_PATH
+BASELINE_FILE = REPORTS_DIR / "intraday_baseline.json"
+ALERT_FILE   = REPORTS_DIR / f"intraday_alert_{date.today().isoformat()}.md"
+DASHBOARD_SCRIPT = PROJECT_ROOT / "dashboard" / "generate.py"
 
 
 def add_market_prefix(code):
@@ -330,7 +320,7 @@ def run_scan(mode="compare", auto_trade=False):
         # save_market_data 已经写过，apply_trading 自己也会读 mkt 文件；
         # 但 apply_trading 不读文件，只接收参数，所以我们从已同步的 mkt 变量传入
         try:
-            import trade_engine as te
+            import core.trade_engine as te
             # 在调用前再次 load 最新 portfolio（防御并发）
             with open(PORTFOLIO, "r", encoding="utf-8") as f:
                 p_now = json.load(f)

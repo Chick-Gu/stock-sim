@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-新闻缓存获取器
+新闻缓存获取器 v1.1
 为 watchlist 中 hot_tech=true 的科技股拉取最近的资讯/公告，
 写入 news_cache.json 供 analysis_engine.score_policy() 使用。
 
@@ -12,21 +12,16 @@ import json
 import os
 import sys
 from datetime import datetime, timedelta
+from pathlib import Path
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-PORTFOLIO_PATH = os.path.join(BASE, 'portfolio.json')
-CACHE_PATH = os.path.join(BASE, 'news_cache.json')
+_project_root = Path(__file__).parent.parent.resolve()
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
 
-# 科技股关键词库（用于 wenda_news_query 的 keyword 字段）
-KEYWORDS = {
-    '688256': ['寒武纪', 'AI芯片', '国产GPU'],
-    '688041': ['海光信息', '国产CPU', '海光'],
-    '603019': ['中科曙光', '智算中心'],
-    '002371': ['北方华创', '半导体设备', '国产替代'],
-    '002230': ['科大讯飞', '大模型', '星火'],
-    '300024': ['机器人', '具身智能', '沈阳新松'],
-    '002049': ['紫光国微', 'FPGA', '国产芯片'],
-}
+from config.settings import PORTFOLIO_PATH, NEWS_CACHE_PATH, NEWS_KEYWORDS as KEYWORDS
+
+PORTFOLIO_PATH = str(PORTFOLIO_PATH)
+CACHE_PATH = str(NEWS_CACHE_PATH)
 
 
 def fetch_news_for_stock(code, name, keywords):
