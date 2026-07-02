@@ -19,8 +19,9 @@ if str(_project_root) not in sys.path:
     sys.path.insert(0, str(_project_root))
 
 from config.settings import (
-    PROJECT_ROOT, SECTOR_SCORES, FUNDAMENTAL_SCORES,
+    PROJECT_ROOT, RUNTIME_DIR, SECTOR_SCORES, FUNDAMENTAL_SCORES,
     HOT_TECH_CODES, HOT_TECH_NAMES,
+    PORTFOLIO_PATH, MARKET_DATA_PATH, NEWS_CACHE_PATH,
 )
 
 
@@ -332,36 +333,36 @@ def main():
     print("🎲 A股模拟炒股 · 模拟数据生成器")
     print("=" * 50)
 
+    # 确保 runtime 目录存在
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+
     # 生成行情数据
     print("\n📊 生成模拟行情数据...")
     market = generate_market_data()
-    market_path = PROJECT_ROOT / "market_data.json"
-    with open(market_path, 'w', encoding='utf-8') as f:
+    with open(MARKET_DATA_PATH, 'w', encoding='utf-8') as f:
         json.dump(market, f, ensure_ascii=False, indent=2)
-    print(f"   ✅ {len(WATCHLIST)} 只股票 + 2 只指数 → {market_path.name}")
+    print(f"   ✅ {len(WATCHLIST)} 只股票 + 2 只指数 → {MARKET_DATA_PATH.name}")
 
     # 生成新闻缓存
     print("\n📰 生成模拟科技股新闻...")
     news = generate_news_cache()
-    news_path = PROJECT_ROOT / "news_cache.json"
-    with open(news_path, 'w', encoding='utf-8') as f:
+    with open(NEWS_CACHE_PATH, 'w', encoding='utf-8') as f:
         json.dump(news, f, ensure_ascii=False, indent=2)
     total_news = sum(len(v) for v in news.values())
-    print(f"   ✅ {len(news)} 只科技股 / {total_news} 条新闻 → {news_path.name}")
+    print(f"   ✅ {len(news)} 只科技股 / {total_news} 条新闻 → {NEWS_CACHE_PATH.name}")
 
     # 生成组合数据
     print("\n💼 生成模拟组合数据...")
     portfolio = generate_portfolio(market)
-    portfolio_path = PROJECT_ROOT / "portfolio.json"
-    with open(portfolio_path, 'w', encoding='utf-8') as f:
+    with open(PORTFOLIO_PATH, 'w', encoding='utf-8') as f:
         json.dump(portfolio, f, ensure_ascii=False, indent=2)
-    print(f"   ✅ 初始资金 ¥{portfolio['initial_capital']:,.0f}，{len(portfolio['holdings'])} 只持仓 → {portfolio_path.name}")
+    print(f"   ✅ 初始资金 ¥{portfolio['initial_capital']:,.0f}，{len(portfolio['holdings'])} 只持仓 → {PORTFOLIO_PATH.name}")
 
     print("\n" + "=" * 50)
     print("✅ 模拟数据生成完成！")
-    print(f"   行情: {market_path}")
-    print(f"   新闻: {news_path}")
-    print(f"   组合: {portfolio_path}")
+    print(f"   行情: {MARKET_DATA_PATH}")
+    print(f"   新闻: {NEWS_CACHE_PATH}")
+    print(f"   组合: {PORTFOLIO_PATH}")
     print("=" * 50)
 
     return portfolio, market, news

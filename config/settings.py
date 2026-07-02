@@ -16,13 +16,17 @@ import os
 # 项目根目录（config/ 的上级目录）
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 
-# 数据文件路径
-PORTFOLIO_PATH = PROJECT_ROOT / "portfolio.json"
-MARKET_DATA_PATH = PROJECT_ROOT / "market_data.json"
-NEWS_CACHE_PATH = PROJECT_ROOT / "news_cache.json"
-SCORE_HISTORY_PATH = PROJECT_ROOT / "score_history.json"
-ANALYSIS_DATA_PATH = PROJECT_ROOT / "analysis_data.json"
+# 数据文件路径（运行时数据存放在 data/runtime/）
+RUNTIME_DIR = PROJECT_ROOT / "data" / "runtime"
+PORTFOLIO_PATH = RUNTIME_DIR / "portfolio.json"
+MARKET_DATA_PATH = RUNTIME_DIR / "market_data.json"
+NEWS_CACHE_PATH = RUNTIME_DIR / "news_cache.json"
+SCORE_HISTORY_PATH = RUNTIME_DIR / "score_history.json"
+ANALYSIS_DATA_PATH = RUNTIME_DIR / "analysis_data.json"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+
+# 文档路径
+DOCS_DIR = PROJECT_ROOT / "docs"
 
 # 外部工具路径（可通过环境变量覆盖）
 NODE_BIN = os.environ.get("STOCKSIM_NODE_BIN",

@@ -1161,7 +1161,7 @@ def generate_html(portfolio, market_data, date_str, expert_reports=None, analysi
   <div class="section" style="text-align:center">
     <h2>📚 分析指南</h2>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px">想了解 6 维度评分标准（估值/产业/资金/基本面/技术/时政）如何计算？查看完整买入/卖出分析指南。</p>
-    <a href="../stock-analysis-guide.html" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">查看 6 维度分析指南 →</a>
+    <a href="../docs/stock-analysis-guide.html" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">查看 6 维度分析指南 →</a>
   </div>
   <div class="footer">
     <p>⚠️ 以上内容为模拟炒股，行情数据来自真实A股市场，不构成任何投资建议。投资有风险，决策需谨慎。</p>

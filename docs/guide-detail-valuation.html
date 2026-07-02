@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>技术面 | 股票分析指南</title>
+  <title>估值水位 | 股票分析指南</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -33,7 +33,7 @@
     .badge-mid { background: #fef9c3; color: #854d0e; }
     .badge-low { background: #fee2e2; color: #991b1b; }
     .progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
-    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; width: 15%; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; width: 25%; }
     .footer { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 40px; padding: 20px; }
     .footer a { color: var(--primary); text-decoration: none; }
   </style>
@@ -41,58 +41,59 @@
 <body>
   <div class="container">
     <header>
-      <h1>📈 技术面</h1>
-      <p>满分 15 分 | 查看完整评分标准</p>
+      <h1>📉 估值水位</h1>
+      <p>满分 25 分 | 查看完整评分标准</p>
     </header>
 
     <div class="nav-bar">
       <a href="stock-analysis-guide.html">← 返回首页</a>
       <div>
-        <a href="guide-detail-fundamental.html">← 上一项</a>
-        <a href="#" class="disabled">下一项 →</a>
+        <a href="#" class="disabled">← 上一项</a>
+        <a href="guide-detail-sector.html">下一项 →</a>
       </div>
     </div>
 
     <div class="card">
-      <h2>📈 技术面（15 分）</h2>
-      <p>技术维度回答：从价格和成交量形态看，当前是强势、弱势还是震荡？</p>
+      <h2>📉 估值水位（25 分）</h2>
+      <p>估值维度回答：这只股票现在到底贵不贵？和历史比、和行业比分别处于什么位置。</p>
       <div class="progress-bar"><div class="progress-fill"></div></div>
 
       <h3>评分标准</h3>
       <table>
         <tr><th>分项</th><th>加分条件</th><th>扣分条件</th><th>参考得分</th></tr>
-        <tr><td>K线形态</td><td>大阳线、连续阳线</td><td>大阴线、连续阴线</td><td><span class="score-badge badge-high">8-12</span></td></tr>
-        <tr><td>收盘强度</td><td>收盘价接近最高价，买盘强势</td><td>收盘价接近最低价，卖盘强势</td><td><span class="score-badge badge-high">+2-3</span></td></tr>
-        <tr><td>短期趋势</td><td>位于 5/10 日均线上方</td><td>跌破短期均线</td><td><span class="score-badge badge-mid">±2-3</span></td></tr>
-        <tr><td>支撑/压力</td><td>回踩关键支撑位反弹</td><td>跌破关键支撑位</td><td><span class="score-badge badge-mid">±2-3</span></td></tr>
-        <tr><td>超买超卖</td><td>温和上涨，未超买</td><td>RSI > 70 或 < 30 极端</td><td><span class="score-badge badge-low">-2-4</span></td></tr>
+        <tr><td>PE 分位</td><td>PE 处于历史 30% 分位以下</td><td>PE 处于历史 70% 分位以上</td><td><span class="score-badge badge-high">20-25</span></td></tr>
+        <tr><td>PB 分位</td><td>PB 处于历史 30% 分位以下</td><td>PB 处于历史 70% 分位以上</td><td><span class="score-badge badge-high">18-22</span></td></tr>
+        <tr><td>PEG</td><td>PEG < 1，成长匹配估值</td><td>PEG > 2，估值透支成长</td><td><span class="score-badge badge-mid">10-15</span></td></tr>
+        <tr><td>股息率</td><td>股息率 > 3%，现金流稳健</td><td>股息率 < 1% 且高估值</td><td><span class="score-badge badge-high">+2-5</span></td></tr>
+        <tr><td>行业比较</td><td>PE/PB 低于行业平均</td><td>显著高于行业平均</td><td><span class="score-badge badge-mid">±3-5</span></td></tr>
       </table>
 
       <h3>实战示例</h3>
-      <p><strong>药明康德技术得分：15/15</strong></p>
-      <p>阳线收盘，涨幅 +8.6%，收盘强度 85% 接近最高价，买盘强势，给满 15 分。</p>
+      <p><strong>格力电器 65 分案例中的估值得分：25/25</strong></p>
+      <p>PE 仅 7.1，处于历史低位，PB 1.37 也偏低，股息率高，综合给满 25 分。</p>
 
       <h3>常见陷阱</h3>
-      <p>技术面永远滞后于基本面。单独看 K 线容易追涨杀跌。必须与估值、产业、资金、基本面配合。</p>
+      <p>低 PE 不一定便宜。如果行业衰退、利润持续下滑，低 PE 可能是“价值陷阱”。必须结合产业趋势和基本面一起看。</p>
     </div>
 
     <div class="card" style="border:1px solid #fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fff 60%)">
       <h2>🔋 科技股特殊化（v2.3）</h2>
-      <p>科技股波动率大、单日阳线常有 5-8%。如果直接套用上面"阳线收盘 8-12 分"的规则，<strong>一次大涨就容易把单维度打到 15/15 满分</strong>，让分数失真。v2.3 对热门科技股做了两处调整：</p>
+      <p>高成长科技股（寒武纪/海光/北方华创等）<strong>PE 普遍 100+</strong>，用上面的 PE 绝对值体系会直接打 0 分，相当于天然屏蔽整个科技股池。所以 v2.3 对热门科技股改用<strong>成长性视角</strong>：</p>
       <table>
         <tr><th>分项</th><th>普通股规则</th><th style="color:#92400e">🔋 科技股规则</th></tr>
-        <tr><td>阳线给分</td><td>大阳线 8-12 分</td><td style="color:#92400e">单日涨幅 ≤ 3% 给 8 分；&gt; 5% 视为过热扣 2 分</td></tr>
-        <tr><td>收盘强度</td><td>+2-3 分</td><td style="color:#92400e">+3 分不变（接近最高价仍是强势信号）</td></tr>
-        <tr><td>短期趋势</td><td>±2-3 分</td><td style="color:#92400e">要求"5/10/20 日均线多头排列"才给分</td></tr>
-        <tr><td>单维度上限</td><td>15 分</td><td style="color:#92400e"><strong>12 分封顶</strong>（避免一日阳线就拉满）</td></tr>
+        <tr><td>估值底分</td><td>无</td><td style="color:#92400e"><strong>8 分</strong>（不适用 PE 体系）</td></tr>
+        <tr><td>PE/PB 绝对值</td><td>低 PE/PB 加分</td><td style="color:#92400e"><strong>不参与评分</strong>（避免被 PE 300+ 拉爆）</td></tr>
+        <tr><td>营收增速</td><td>不参与</td><td style="color:#92400e">增速 ≥ 30% 加 7 分；20-30% 加 4 分；&lt;20% 不加分</td></tr>
+        <tr><td>PEG 替代</td><td>PEG &lt; 1 加分</td><td style="color:#92400e">改看"营收增速 / 行业平均增速" 比值</td></tr>
       </table>
       <h3>实战案例</h3>
-      <p><strong>海光信息 12/15（v2.3 调整前 15/15）：</strong>单日涨幅 5%+ 触发了"过热扣 2 分"，上限 12 分。</p>
-      <p><strong>机器人 2/15：</strong>阴线 -3.3%，技术面较弱，资金分也跟着扣到 4 分。这正是 v2.3 想捕捉的"弱势信号"——而不是 6/24 那样因为低 PE/低 PB 评分 0 就被天然屏蔽。</p>
+      <p><strong>寒武纪 18/25（v2.3 调整前 0/25）：</strong>PE 336 实际屏蔽 → 估值底 8 分 + 营收增速 30%+ 加 7 分 + 行业龙头地位 +3 分 = 18 分。</p>
+      <p><strong>海光信息 15/25：</strong>PE 200+ 不参与 → 估值底 8 分 + 营收增速 25% 加 4 分 + 国产替代政策利好 +3 分 = 15 分。</p>
+      <p><strong>中科曙光 15/25：</strong>营收增速 30%、智算服务器放量 +7 分，加上估值底 8 = 15 分。</p>
     </div>
 
     <div class="footer">
-      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
+      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="../reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
     </div>
   </div>
 </body>

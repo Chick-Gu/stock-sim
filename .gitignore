@@ -22,11 +22,7 @@ Desktop.ini
 *.tmp
 
 # Runtime data (contains portfolio state, market cache, etc.)
-portfolio.json
-market_data.json
-news_cache.json
-score_history.json
-analysis_data.json
+data/runtime/
 
 # Generated reports
 reports/

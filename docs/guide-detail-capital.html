@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基本面 | 股票分析指南</title>
+  <title>资金面 | 股票分析指南</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -40,43 +40,42 @@
 <body>
   <div class="container">
     <header>
-      <h1>🏢 基本面</h1>
+      <h1>💰 资金面</h1>
       <p>满分 20 分 | 查看完整评分标准</p>
     </header>
 
     <div class="nav-bar">
       <a href="stock-analysis-guide.html">← 返回首页</a>
       <div>
-        <a href="guide-detail-capital.html">← 上一项</a>
-        <a href="guide-detail-technical.html">下一项 →</a>
+        <a href="guide-detail-sector.html">← 上一项</a>
+        <a href="guide-detail-fundamental.html">下一项 →</a>
       </div>
     </div>
 
     <div class="card">
-      <h2>🏢 基本面（20 分）</h2>
-      <p>基本面维度回答：这家公司本身赚钱能力如何？成长性和护城河强不强？</p>
+      <h2>💰 资金面（20 分）</h2>
+      <p>资金维度回答：市场资金正在流入还是流出？短期是不是过度追涨？</p>
       <div class="progress-bar"><div class="progress-fill"></div></div>
 
       <h3>评分标准</h3>
       <table>
         <tr><th>分项</th><th>加分条件</th><th>扣分条件</th><th>参考得分</th></tr>
-        <tr><td>净利率</td><td>净利率 > 15%，盈利能力强</td><td>净利率 < 5% 或持续下滑</td><td><span class="score-badge badge-high">14-18</span></td></tr>
-        <tr><td>营收增速</td><td>营收增速 > 15%</td><td>营收增速 < 5% 或负增长</td><td><span class="score-badge badge-high">+3-5</span></td></tr>
-        <tr><td>利润增速</td><td>利润增速 > 15%</td><td>利润增速下滑或亏损</td><td><span class="score-badge badge-mid">±3-5</span></td></tr>
-        <tr><td>护城河</td><td>龙头地位、品牌、成本优势</td><td>同质化竞争、无壁垒</td><td><span class="score-badge badge-high">+2-4</span></td></tr>
-        <tr><td>财务风险</td><td>负债率低、现金流好</td><td>高负债、应收账款异常</td><td><span class="score-badge badge-mid">±2-4</span></td></tr>
+        <tr><td>当日涨跌幅</td><td>涨幅 3%-7%，温和放量</td><td>涨幅 > 9% 或 跌幅 > 5%</td><td><span class="score-badge badge-high">12-16</span></td></tr>
+        <tr><td>成交量</td><td>放量上涨，量价配合</td><td>放量滞涨或缩量阴跌</td><td><span class="score-badge badge-mid">±3-5</span></td></tr>
+        <tr><td>资金流向</td><td>北向/主力净流入</td><td>北向/主力大幅流出</td><td><span class="score-badge badge-high">+3-5</span></td></tr>
+        <tr><td>追高风险</td><td>突破前震荡整理充分</td><td>短期连续大涨，情绪过热</td><td><span class="score-badge badge-low">-3-6</span></td></tr>
       </table>
 
       <h3>实战示例</h3>
-      <p><strong>药明康德基本面得分：18/20</strong></p>
-      <p>净利率 37.4%，营收增速 20.6%，CXO 龙头地位，利空出清，给 18 分。</p>
+      <p><strong>药明康德资金得分：14/20</strong></p>
+      <p>涨幅 +8.6%，显示强势资金流入，但涨幅已接近过热，追高风险扣 4 分，最终 14 分。</p>
 
       <h3>常见陷阱</h3>
-      <p>高增速可能是周期顶部。需结合产业趋势判断增速的可持续性。避免用“过去增速”线性外推。</p>
+      <p>涨幅大不代表资金维度得分高。如果涨幅 > 9% 且情绪过热，反而会被扣分。避免“涨停板买入”的冲动。</p>
     </div>
 
     <div class="footer">
-      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
+      <p><a href="stock-analysis-guide.html">← 返回指南首页</a> | 查看今日交易：<a href="../reports/2026-06-25.html">2026-06-25 仪表盘</a></p>
     </div>
   </div>
 </body>
