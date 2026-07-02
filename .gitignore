@@ -20,3 +20,16 @@ Desktop.ini
 # Cache / temp
 *.log
 *.tmp
+
+# Runtime data (contains portfolio state, market cache, etc.)
+portfolio.json
+market_data.json
+news_cache.json
+score_history.json
+analysis_data.json
+
+# Generated reports
+reports/
+
+# Stray path artifacts
+C:Users*
